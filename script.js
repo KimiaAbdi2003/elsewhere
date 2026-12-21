@@ -1,0 +1,46 @@
+
+const tripForm = document.querySelector('#trip-form');
+const newTrips = document.querySelector('#new-trips');
+const tripCount = document.querySelector('#trip-count');
+const formMessage = document.querySelector('#form-message');
+
+let numberOfTrips = 1;
+
+tripForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const name = document.querySelector('#trip-name').value.trim();
+    const destination = document.querySelector('#destination').value.trim();
+    const date = document.querySelector('#start-date').value;
+
+    if (!name || !destination || !date) {
+        formMessage.textContent = 'Please fill in all fields.';
+        return;
+    }
+
+    const card = document.createElement('article');
+    card.className = 'saved-trip';
+
+    const title = document.createElement('h3');
+    title.textContent = name;
+
+    const place = document.createElement('p');
+    place.textContent = destination;
+
+    const dateText = document.createElement('p');
+    dateText.textContent = new Date(date + 'T12:00:00')
+        .toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+
+    card.append(title, place, dateText);
+    newTrips.prepend(card);
+
+    numberOfTrips++;
+    tripCount.textContent = `${String(numberOfTrips).padStart(2, '0')} trips`;
+
+    formMessage.textContent = 'Your new adventure has been added!';
+    tripForm.reset();
+});
