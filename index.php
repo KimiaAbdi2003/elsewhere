@@ -1,4 +1,12 @@
+<?php
+session_start();
 
+// Check whether the user is logged in
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +20,8 @@
     <header class="navbar">
         <a href="#" class="logo">elsewhere<span>.</span></a>
         <span class="nav-label">YOUR PERSONAL TRAVEL JOURNAL</span>
+        <p>Welcome, <?php echo htmlspecialchars($_SESSION["username"]); ?>!</p>
+        <a href="logout.php" class="logout-link">Log out</a>
     </header>
 
     <main>

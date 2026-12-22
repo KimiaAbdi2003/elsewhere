@@ -394,3 +394,14 @@ REGISTRATION PAGE
         font-size: 34px;
     }
 }
+.navbar a.logout-link,
+.navbar a.logout-link:link,
+.navbar a.logout-link:visited {
+    color: #a56b52 !important;
+    text-decoration: none !important;
+    font-weight: 600;
+}
+
+.navbar a.logout-link:hover {
+    color: #6f806b !important;
+}
