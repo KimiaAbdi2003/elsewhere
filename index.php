@@ -6,7 +6,28 @@ if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
     exit;
 }
+
+// Find the trips.json file
+$filePath = dirname(__DIR__) . "/elsewhere-data/trips.json";
+
+// Load all saved trips
+$trips = [];
+
+if (file_exists($filePath)) {
+    $savedData = file_get_contents($filePath);
+    $allTrips = json_decode($savedData, true);
+
+    if (is_array($allTrips)) {
+        // Only show trips belonging to the logged-in user
+        foreach ($allTrips as $trip) {
+            if ($trip["user_id"] === $_SESSION["user_id"]) {
+                $trips[] = $trip;
+            }
+        }
+    }
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -77,7 +98,23 @@ if (!isset($_SESSION["user_id"])) {
                 <p id="form-message" aria-live="polite"></p>
             </form>
 
-            <div id="new-trips"></div>
+            
+                <div id="new-trips">
+                    <?php foreach ($trips as $trip): ?>
+                        <article class="saved-trip">
+                            <h3><?php echo htmlspecialchars($trip["trip_name"]); ?></h3>
+
+                            <p><?php echo htmlspecialchars($trip["destination"]); ?></p>
+
+                            <p>
+                                <?php
+                                echo date("j F Y", strtotime($trip["start_date"]));
+                                ?>
+                            </p>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+
         </section>
     </main>
 
